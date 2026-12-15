@@ -216,7 +216,7 @@ function makeAnimal(kind) {
     box(0.8, 0.6, 1.1, C, 0, 0.55, 0, body);
     headG = group(body, 0, 0.75, 0.62); box(0.55, 0.5, 0.7, C, 0, 0, 0.1, headG); box(0.45, 0.25, 0.05, '#5a3c25', 0, -0.05, 0.46, headG);
     [-1, 1].forEach(s => box(0.12, 0.1, 0.06, C, s * 0.22, 0.28, -0.1, headG));
-    [-1, 1].forEach(k => box(0.08, 0.04, 0.03, basic('#111'), k * 0.18, 0.12, 0.38, headG));
+    eyesOn(headG, 0.17, 0.12, 0.46, 0.75); box(0.12, 0.06, 0.03, basic('#2a1a10'), 0, -0.02, 0.48, headG);
     ico(0.12, 0, '#f2c94c', 0, 0.36, 0.05, headG); // ゆず
     height = 1.1; return finishAnimal({ root, body, legs, jaw: null, head: headG, kind, height, sleepy: true });
   }
