@@ -1,0 +1,32 @@
+// 時代 第2話 もしも江戸の飛脚がフードデリバリーをしたら
+module.exports = {
+  channel: 'jidai', no: 2,
+  title: 'もしも江戸の飛脚が\nフードデリバリーをしたら',
+  a: { shots: [
+    { title: true, set: 'tokyo', actors: [{ id: 'hayate', x: 0, z: 1, anim: 'chest', expr: 'happy' }], cam: { mode: 'wide', z: 9 } },
+    { say: ['hakase', '今日は江戸と現代をまぜるぞい！ スイッチオン！'], set: 'lab', actors: [{ id: 'hakase', x: 0.6, z: 0.5, anim: 'cheer', expr: 'happy' }], cam: { mode: 'mid', on: 'hakase', dx: -0.6 }, sfx: [{ name: 'sparkle', at: 1.0 }] },
+    { say: ['narr', '江戸の飛脚ハヤテが、なぜか現代のデリバリーアプリに登録されてしまった。'], telop: '現代・東京', set: 'tokyo', actors: [{ id: 'hayate', x: 0, z: 1, anim: 'idle', expr: 'surprised' }], cam: { mode: 'full', on: 'hayate' }, flash: true, sfx: 'whoosh' },
+    { say: ['app', '新しい注文です。アツアツのとんこつラーメン、1杯。'], set: 'tokyo', actors: [{ id: 'hayate', x: 0, z: 1, anim: 'hold', item: 'phone', expr: 'surprised' }], card: { type: 'phone', app: 'デリバリーアプリ', lines: ['新しい注文です！', 'とんこつラーメン ×1', 'アツアツでお届け'], hl: 1, top: 430 }, burst: [{ text: 'ピコン！', x: 690, y: 330, w: 280, size: 46 }], sfx: 'notify' },
+    { say: ['hayate', 'らーめん？ よう分からねえが、届けるのが飛脚の仕事でい！'], set: 'tokyo', actors: [{ id: 'hayate', x: 0, z: 1, anim: 'chest', expr: 'angry' }], cam: { mode: 'close', on: 'hayate' } },
+    { say: ['narr', 'ハヤテは、どんぶりを天秤棒にくくりつけ、全力で走りだした。'], set: 'tokyo', actors: [{ id: 'hayate', from: [-4, 1], to: [4, 1], ry: 90, anim: 'run', item: 'pole', expr: 'angry', linear: true }], cam: { mode: 'wide', z: 11, pan: 3 }, sfx: 'whoosh' },
+    { say: ['app', 'お届けまで、のこり10分です。'], set: 'tokyo', actors: [{ id: 'hayate', x: 0, z: 1, anim: 'run', item: 'pole', expr: 'normal' }], card: { type: 'timer', count: '600,1', top: 480 }, cam: { mode: 'full', on: 'hayate' } },
+    { say: ['hayate', 'へっ、楽勝でい！'], set: 'tokyo', actors: [{ id: 'hayate', x: 0, z: 1, anim: 'fist', item: 'pole', expr: 'happy' }], cam: { mode: 'mid', on: 'hayate' } },
+    { set: 'slope', dur: 2.2, actors: [{ id: 'hayate', x: 0, z: 2.5, ry: 180, anim: 'shock', item: 'pole', expr: 'surprised' }], cam: { mode: 'custom', pos: [0, 3.2, 9], look: [0, 2.2, -4] }, burst: [{ text: '急な坂！', x: 80, y: 520, w: 320, size: 50 }, { text: '通行\n止め！', x: 680, y: 760, w: 300, size: 50, at: 0.5, color: '#ff5a5a' }], sfx: [{ name: 'boom', at: 0.05 }, { name: 'pop', at: 0.55 }] },
+    { say: ['hayate', 'このままじゃ、麺がのびちまう〜！'], set: 'slope', actors: [{ id: 'hayate', x: 0, z: 2.5, anim: 'headhold', item: 'pole', expr: 'sad' }], cam: { mode: 'close', on: 'hayate' }, fx: ['sweat'] },
+    { end: { big: 'ラーメンは\n間に合う…？', box: '後編は明日の朝6時', boxColor: '#ffd43b', small: '予想をコメントで！', read: 'ラーメンは、間に合う？ 後編は、明日の朝6時！' }, set: 'slope', tone: 'red', actors: [{ id: 'hayate', x: 0, z: 2.5, anim: 'panic', item: 'pole', expr: 'surprised' }], cam: { mode: 'full', on: 'hayate' } },
+  ] },
+  b: { shots: [
+    { title: true, set: 'slope', actors: [{ id: 'hayate', x: 0, z: 2.5, anim: 'chest', item: 'pole', expr: 'angry' }], cam: { mode: 'full', on: 'hayate' } },
+    { say: ['recap', '前回、飛脚のハヤテが、のこり10分でラーメンを届けることに。'], set: 'slope', actors: [{ id: 'hayate', x: 0, z: 2.5, ry: 180, anim: 'idle', item: 'pole', expr: 'sad' }], cam: { mode: 'custom', pos: [0, 3, 9], look: [0, 2, -4] } },
+    { say: ['app', 'お届けまで、のこり5分です。'], set: 'slope', actors: [{ id: 'hayate', x: 0, z: 2.5, anim: 'tired', item: 'pole', expr: 'sad' }], card: { type: 'timer', count: '300,1', top: 480 }, cam: { mode: 'full', on: 'hayate' }, sfx: 'tick' },
+    { say: ['hayate', 'そうでい！ 飛脚は、ひとりで走るもんじゃねえ！'], set: 'slope', actors: [{ id: 'hayate', x: 0, z: 2.5, anim: 'fist', item: 'pole', expr: 'happy' }], cam: { mode: 'close', on: 'hayate' }, burst: [{ text: 'ひらめき！', x: 650, y: 480, w: 320, size: 48 }], sfx: 'ding' },
+    { say: ['narr', '江戸の飛脚は、宿場ごとに荷物をリレーでつないでいた。'], telop: '豆知識：飛脚のリレー', set: 'jomon', sky: '#bfe6ff', actors: [{ id: 'hikyaku2', from: [-3, 0], to: [-0.6, 0], ry: 90, anim: 'run', item: 'box' }, { id: 'hikyaku3', x: 1.2, z: 0, ry: -90, anim: 'raise' }], cam: { mode: 'wide', z: 11 } },
+    { say: ['hikyaku2', 'おう！ まかせとけ！'], set: 'lab', actors: [{ id: 'hikyaku2', x: -0.9, z: 0.5, anim: 'fist', expr: 'happy', popIn: 0.1 }, { id: 'hikyaku3', x: 0.9, z: 0.5, anim: 'cheer', expr: 'happy', popIn: 0.35 }], cam: { mode: 'two', on: 'hikyaku2', on2: 'hikyaku3' }, flash: true, sfx: [{ name: 'sparkle', at: 0.05 }] },
+    { say: ['narr', '坂で1人、橋で1人、階段で1人。'], set: 'slope', actors: [{ id: 'hayate', from: [-2.5, 2.5], to: [-0.6, 1.5], anim: 'run', item: 'bowl', ry: 60 }, { id: 'hikyaku2', from: [0.6, 1.2], to: [2.8, -2.0], anim: 'run', ry: 140, item: 'bowl', moveAt: 1.0, moveDur: 1.8 }, { id: 'hikyaku3', x: 2.5, z: -3, anim: 'raise' }], cam: { mode: 'wide', z: 12, y: 4 }, sfx: [{ name: 'whoosh', at: 0.2 }, { name: 'whoosh', at: 1.3 }] },
+    { say: ['app', 'お届け完了。到着まで、9分59秒。'], set: 'apartment', actors: [{ id: 'hikyaku3', x: -0.4, z: 0.5, anim: 'hold', item: 'bowl', expr: 'happy' }], card: { type: 'big', text: '新記録！\n9分59秒', color: '#e0322b', top: 470 }, cam: { mode: 'full', on: 'hikyaku3' }, sfx: 'tada' },
+    { say: ['takumi', 'はやっ！ しかもアツアツ！ …あれ？'], set: 'apartment', actors: [{ id: 'takumi', x: 0.6, z: 0.6, ry: -20, anim: 'hold', item: 'bowl', expr: 'happy', then: { at: 2.0, expr: 'surprised', anim: 'hold' } }, { id: 'hikyaku3', x: -0.9, z: 0.6, ry: 20, anim: 'idle', expr: 'happy' }], cam: { mode: 'mid', on: 'takumi' } },
+    { say: ['takumi', '…箸がない。'], set: 'apartment', actors: [{ id: 'takumi', x: 0.6, z: 0.6, anim: 'sad', item: 'bowl', expr: 'sad' }], cam: { mode: 'close', on: 'takumi' }, burst: [{ text: 'ガーン', x: 660, y: 440, w: 300, color: '#7a8cff' }], sfx: 'shock' },
+    { say: ['hayate', '箸は、つぎの飛脚が届けるでい！'], set: 'tokyo', actors: [{ id: 'hayate', from: [-4, 1], to: [0, 1], ry: 70, anim: 'run', item: 'chopsticks', arrive: 'raise', moveDur: 1.6, expr: 'happy' }], cam: { mode: 'wide', z: 10 } },
+    { end: { big: 'コメントで教えて！', box: '江戸から届けてほしい\nものは？', pill: 'フォローで毎日2話更新', read: 'コメントで教えて！ 江戸から届けてほしいものは？' }, set: 'apartment', actors: [{ id: 'takumi', x: 0.7, z: 0.6, anim: 'idle', item: 'bowl' }, { id: 'hayate', x: -0.8, z: 0.6, anim: 'raise', item: 'chopsticks', expr: 'happy' }], cam: { mode: 'two', on: 'takumi', on2: 'hayate' } },
+  ] },
+};
