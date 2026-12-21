@@ -23,6 +23,13 @@ function makeItem(name) {
     case 'mago': box(0.04, 0.7, 0.04, '#b5895a', 0, 0.2, 0, g); box(0.12, 0.05, 0.06, '#b5895a', 0, 0.56, 0.02, g); break;
     case 'ball_red': sph(0.12, 8, 6, '#e33', 0, 0, 0, g); break;
     case 'notebook': box(0.4, 0.04, 0.3, '#5a8fd8', 0, 0, 0, g); break;
+    case 'koban': { const k = cyl(0.13, 0.13, 0.03, 12, '#e6b422', 0, 0, 0, g); k.rotation.x = Math.PI / 2; k.scale.set(0.75, 1, 1.3); } break;
+    case 'nikuman': sph(0.13, 10, 6, '#fbf6ea', 0, 0, 0, g); cone(0.05, 0.06, 6, '#f0e6d0', 0, 0.12, 0, g); break;
+    case 'dogu': cyl(0.16, 0.11, 0.32, 8, '#b5734a', 0, 0, 0, g); [0.06, -0.04].forEach(y => cyl(0.165, 0.165, 0.025, 8, '#8a5232', 0, y, 0, g)); break;
+    case 'dogu_fancy': cyl(0.16, 0.11, 0.32, 8, '#b5734a', 0, 0, 0, g); for (let i = 0; i < 6; i++) { const f = cone(0.05, 0.16, 4, ['#ff4f7b', '#ffd43b', '#3fc1ff'][i % 3], Math.cos(i) * 0.15, 0.2, Math.sin(i) * 0.15, g); f.rotation.z = Math.cos(i) * 0.6; } break;
+    case 'testpaper': box(0.36, 0.46, 0.01, '#fdfdf5', 0, 0, 0, g); [0.12, 0.04, -0.04, -0.12].forEach(y => box(0.26, 0.015, 0.012, '#888', 0, y, 0.002, g)); break;
+    case 'book': box(0.34, 0.44, 0.06, '#8a3a3a', 0, 0, 0, g); box(0.3, 0.4, 0.065, '#f4ecd8', 0.02, 0, 0, g); break;
+    case 'flag': box(0.03, 0.8, 0.03, '#888', 0, 0.2, 0, g); box(0.4, 0.28, 0.01, '#e33', 0.2, 0.45, 0, g); break;
     case 'chopsticks': box(0.02, 0.4, 0.02, '#a0522d', -0.02, 0, 0, g); box(0.02, 0.4, 0.02, '#a0522d', 0.02, 0, 0, g); break;
     default: break;
   }
@@ -72,6 +79,10 @@ function hairBits(h, style, color, R) {
       dome(1.08, -0.3, 0.55);
       box(1.0, 1.3, 0.2, color, 0, -0.45, -0.42, h);
       box(0.16, 1.0, 0.5, color, 0.52, -0.35, -0.08, h); box(0.16, 1.0, 0.5, color, -0.52, -0.35, -0.08, h); break;
+    case 'regent': // 昭和のリーゼント
+      dome(1.07, -0.45, 0.5);
+      { const r = sph(0.36, 10, 7, color, 0, 0.5, 0.3, h); r.scale.set(1.25, 0.75, 1.55); const t = sph(0.22, 8, 6, color, 0, 0.47, 0.72, h); t.scale.set(1.3, 0.7, 1.0); } break;
+    case 'none': break;
     case 'bald': break;
     default: dome();
   }
@@ -109,6 +120,9 @@ function makeHuman(p) {
   if (S === 'dress') { box(0.8, 0.35, 0.5, tc, 0, -0.48, 0, torso); }
   if (S === 'pajama') { [0.2, 0, -0.2].forEach(y => box(0.67, 0.04, 0.43, '#fff', 0, y, 0, torso)); }
   if (S === 'staff') { }
+  if (S === 'hakama') { box(0.9, 0.72, 0.62, top.color2 || '#7a1f3a', 0, -0.62, 0, torso); box(0.3, 0.72, 0.01, '#fff', 0, 0, 0.215, torso); }
+  if (S === 'longcoat') { box(0.74, 0.7, 0.48, tc, 0, -0.62, 0, torso); box(0.2, 0.12, 0.44, '#111', 0, 0.33, 0, torso); box(0.04, 1.3, 0.02, '#e6c34a', 0, -0.25, 0.24, torso); }
+  if (S === 'robot') { box(0.4, 0.3, 0.02, basic('#2b3d5a'), 0, 0.1, 0.215, torso); ['#3c3', '#fc3', '#39f'].forEach((c, i) => box(0.07, 0.07, 0.02, basic(c), -0.12 + i * 0.12, 0.1, 0.225, torso)); }
   // 腕
   [-1, 1].forEach(s => {
     const piv = group(body, s * 0.43, 1.2, 0);
@@ -150,6 +164,9 @@ function makeHuman(p) {
     if (k === 'tie') { box(0.08, 0.4, 0.03, c || '#d33', 0, 0.06, 0.225, torso); }
     if (k === 'beard') { box(0.5, 0.22, 0.12, c || '#eee', 0, -0.3, 0.42, head); }
     if (k === 'flower') { ico(0.09, 0, c || '#f6a', 0.36, 0.3, 0.3, head); }
+    if (k === 'eboshi') { const e = box(0.62, 0.75, 0.62, c || '#1c1616', 0, 0.75, -0.08, head); e.rotation.x = -0.15; }
+    if (k === 'antenna') { box(0.04, 0.35, 0.04, '#888', 0, 0.65, 0, head); sph(0.08, 8, 6, basic('#ff4f4f'), 0, 0.85, 0, head); }
+    if (k === 'hairbow') { box(0.5, 0.26, 0.12, c || '#d33', 0, 0.35, -0.42, head); }
     if (k === 'bag') { box(0.4, 0.45, 0.3, c || '#2a9d8f', 0, 0.05, -0.38, torso); }
   });
   root.scale.setScalar(p.scale);

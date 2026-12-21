@@ -2,6 +2,10 @@
 function P(g, type, x, y, z, o, ry) { const m = PROPS[type](g, o || {}); m.position.set(x, y, z); if (ry) m.rotation.y = ry; return m; }
 function ground(g, color, w = 80, d = 80) { const m = box(w, 0.1, d, color, 0, -0.05, 0, g); m.castShadow = false; return m; }
 
+function gymBuild(g, text) {
+  ground(g, '#c99a5c'); P(g, 'curtain', 0, 0, -4.2, {}); box(30, 1.0, 3, '#a0703a', 0, 0.5, -2.6, g);
+  P(g, 'podium', 0, 1.0, -1.6, { color: '#7a4a2a', text }); box(6, 0.6, 0.05, basic('#fff'), 0, 4.5, -4.0, g);
+}
 const SETS = {
   lab: { sky: '#dfe6f0', tone: 'indoor', build(g) {
     ground(g, '#c8ccd6'); P(g, 'wall', 0, 0, -3.5, { color: '#e4e8f0', w: 30, h: 8 });
@@ -105,6 +109,18 @@ const SETS = {
   hallway_night: { sky: '#151a30', tone: 'night', build(g) {
     ground(g, '#5a4a3a'); P(g, 'wall', 0, 0, -2.5, { color: '#6b7a9a', w: 30, h: 8 }); P(g, 'door', -2, 0, -2.38, { color: '#5a4030' }); P(g, 'door', 2, 0, -2.38, { color: '#5a4030' });
   } },
+  konbini: { sky: '#eef6f4', tone: 'indoor', build(g) {
+    ground(g, '#e8ebe6'); P(g, 'wall', 0, 0, -3.5, { color: '#f7fbfa', w: 30, h: 8 }); box(30, 0.5, 0.06, basic('#2fa36b'), 0, 3.2, -3.35, g); box(30, 0.2, 0.06, basic('#ff8a2d'), 0, 2.85, -3.35, g);
+    P(g, 'counter', 0, 0, -0.9, { w: 5 }); box(0.55, 0.4, 0.45, '#333', -1.2, 1.35, -0.9, g); box(0.45, 0.28, 0.02, basic('#7fd3ff'), -1.2, 1.4, -0.66, g);
+    P(g, 'rack', -3.6, 0, -2.6); P(g, 'shelf', 3.8, 0, -3.1); P(g, 'sign', -1.6, 2.0, -3.35, { text: 'おでん', post: false, w: 1.2, h: 0.5, ph: 0, bg: '#ff8a2d', fg: '#fff' });
+  } },
+  konbini_night: { sky: '#0f1730', tone: 'night', build(g) { SETS.konbini.build(g); } },
+  gym: { sky: '#3a2a20', tone: 'indoor', build(g) { gymBuild(g, '生徒会'); } },
+  gym_grad: { sky: '#3a2a20', tone: 'indoor', build(g) { gymBuild(g, '卒業式'); P(g, 'flags', 0, 4.0, -3.9, { w: 10 }); P(g, 'plant', -3.2, 1.0, -2.0); P(g, 'plant', 3.2, 1.0, -2.0); } },
+  festival: { sky: '#f2eee6', tone: 'indoor', build(g) {
+    SETS.classroom.build(g); P(g, 'flags', 0, 3.4, -3.6, { w: 12 }); P(g, 'banner', -4, 0, -3.2, { text: '文化祭', bg: '#fff', fg: '#c33' });
+  } },
+  festival_red: { sky: '#e9806a', tone: 'red', build(g) { SETS.festival.build(g); } },
   stage: { sky: '#3a1020', tone: 'studio', build(g) { ground(g, '#a0703a'); P(g, 'curtain', 0, 0, -3.5, {}); } },
   sky: { sky: '#9fd6ff', tone: 'day', build(g) { ground(g, '#a6dd7a'); P(g, 'roundtree', -3, 0, -8); } },
   plain: { sky: '#ffe9a6', tone: 'day', build(g) { ground(g, '#ffe9a6'); } },
