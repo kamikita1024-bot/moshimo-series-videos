@@ -176,6 +176,13 @@ def sfx(name):
         parts = [(sine(f, 0.18) + 0.3 * sine(f * 2, 0.18)) * env(int(0.18 * SR), 0.003, 0.15) for f in (523, 659, 784)]
         last = (sine(1047, 0.7) + 0.3 * sine(2094, 0.7)) * env(int(0.7 * SR), 0.003, 0.3)
         x = np.concatenate(parts + [last])
+    elif name == "bells":  # 鈴（シャンシャン）
+        one = sum(sine(f, 0.2) for f in (3200, 4150, 5300)) * 0.3 * env(int(0.2 * SR), 0.002, 0.05)
+        x = np.concatenate([one, one * 0.6, one, one * 0.6, one])
+    elif name == "buzzer":  # ブブー
+        one = lowpass(np.sign(sine(155, 0.16)), 0.25) * 0.9
+        long = lowpass(np.sign(sine(155, 0.42)), 0.25) * 0.9
+        x = np.concatenate([one, np.zeros(int(0.05 * SR)), long])
     elif name == "zukko":  # ズコー
         x = sine(lambda t: 600 - 450 * t / 0.6, 0.6) * env(int(0.6 * SR), 0.003, 0.3)
     elif name == "heart":

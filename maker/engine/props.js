@@ -1,6 +1,14 @@
 // 背景の小物。PROPS[名前](親, オプション) で置く
 const PROPS = {
   tree(p, o) { const g = group(p); box(0.25, 1.2, 0.25, '#8a5a35', 0, 0.6, 0, g); cone(0.9, 1.8, 6, o.color || '#5cc05c', 0, 1.9, 0, g); cone(0.7, 1.4, 6, o.color || '#6fd46f', 0, 2.6, 0, g); return g; },
+  xmastree(p, o) {
+    const g = group(p); box(0.25, 0.5, 0.25, '#7a4a2a', 0, 0.25, 0, g);
+    [[1.05, 1.1, 0.95], [0.82, 1.0, 1.6], [0.55, 0.9, 2.2]].forEach(([r, h, y]) => cone(r, h, 9, '#2f8f4f', 0, y, 0, g));
+    [[0.95, 0.55], [0.75, 1.25], [0.5, 1.9]].forEach(([r, y], k) => { const n = 9 - k * 2; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + k; sph(0.075, 8, 6, basic(['#ff4f4f', '#ffd43b', '#6fd0ff', '#ffffff'][(i + k) % 4]), Math.cos(a) * r, y, Math.sin(a) * r, g); } });
+    ico(0.2, 0, basic('#ffe14d'), 0, 2.75, 0, g); return g;
+  },
+  lights(p, o) { const g = group(p); const n = o.n || 26, w = o.w || 14; for (let i = 0; i < n; i++) sph(0.08, 6, 5, basic(['#ffd43b', '#ff5a5a', '#6fe08a', '#6fd0ff'][i % 4]), -w / 2 + i * w / (n - 1), -Math.abs(Math.sin(i * 0.55)) * 0.35, 0, g); box(w, 0.02, 0.02, '#355', 0, 0.02, 0, g); return g; },
+  snowcap(p, o) { return box(o.w || 3, 0.15, o.d || 3, '#ffffff', 0, 0, 0, p); },
   roundtree(p, o) { const g = group(p); box(0.22, 1.0, 0.22, '#8a5a35', 0, 0.5, 0, g); ico(0.8, 0, o.color || '#6cc46c', 0, 1.6, 0, g); return g; },
   tent(p, o) { const g = group(p); cone(1.3, 2.0, 7, o.color || '#d9b26a', 0, 1.0, 0, g); box(0.5, 0.8, 0.1, '#5a3a20', 0, 0.4, 1.0, g).rotation.x = -0.5; return g; },
   mountain(p, o) { const g = group(p); cone(o.r || 6, o.h || 5, 5, o.color || '#9fc9a8', 0, (o.h || 5) / 2, 0, g); return g; },

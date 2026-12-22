@@ -65,6 +65,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Not
 .note{color:#fff;-webkit-text-stroke:8px #1e1e1e;paint-order:stroke fill}
 .zzz{color:#9ec5ff;-webkit-text-stroke:6px #1e1e1e;paint-order:stroke fill;font-size:70px}
 .conf{position:absolute;width:22px;height:34px;z-index:14}
+.snow{position:absolute;border-radius:50%;background:#fff;opacity:.85;z-index:1}
 .sweat{color:#7cc8ff;-webkit-text-stroke:5px #1e1e1e;paint-order:stroke fill;font-size:70px}
 #flash{left:0;top:0;width:1080px;height:1920px;background:#fff;z-index:30;opacity:0}
 `;
@@ -146,6 +147,7 @@ function ovSetShot(shot, cast) {
   fxs.forEach(k => {
     if (k === 'confetti') for (let i = 0; i < 60; i++) fx += `<div class=conf data-k=conf data-x="${R() * 1080}" data-s="${0.6 + R() * 0.8}" data-d="${R() * 2}" style="background:${['#ff4f7b', '#ffd43b', '#3fc1ff', '#5ee07a', '#b57bff'][i % 5]}"></div>`;
     if (k === 'hearts') for (let i = 0; i < 7; i++) fx += `<div class="fx heart" data-k=float data-x="${180 + R() * 720}" data-y="${900 + R() * 300}" data-d="${R() * 1.2}">♥</div>`;
+    if (k === 'snow') for (let i = 0; i < 45; i++) { const z = 8 + R() * 16; fx += `<div class=snow data-k=snow data-x="${R() * 1080}" data-s="${0.35 + R() * 0.5}" data-d="${R() * 9}" style="width:${z}px;height:${z}px"></div>`; }
     if (k === 'notes') for (let i = 0; i < 6; i++) fx += `<div class="fx note" data-k=float data-x="${200 + R() * 680}" data-y="${850 + R() * 300}" data-d="${R() * 1.2}">${i % 2 ? '♪' : '♫'}</div>`;
     if (k === 'zzz') fx += `<div class="fx zzz" data-k=float data-x="640" data-y="700" data-d="0">Zzz</div>`;
     if (k === 'sweat') fx += `<div class="fx sweat" data-k=drip data-x="700" data-y="560" data-d="0">💧</div>`;
@@ -180,6 +182,7 @@ function ovUpdate(shot, lt) {
     const d = +el.dataset.d, x = +el.dataset.x, y = +el.dataset.y, k = el.dataset.k;
     const u = lt - d;
     if (k === 'conf') { const sp = +el.dataset.s; el.style.left = (x + Math.sin(lt * 3 + d * 5) * 40) + 'px'; el.style.top = (-60 + ((lt + d) * 520 * sp) % 2000) + 'px'; el.style.transform = `rotate(${(lt * 300 + d * 100) % 360}deg)`; }
+    if (k === 'snow') { const sp = +el.dataset.s; el.style.left = (x + Math.sin(lt * 1.2 + d * 5) * 30) + 'px'; el.style.top = (-40 + ((lt + d) * 330 * sp) % 1980) + 'px'; }
     if (k === 'float') { el.style.opacity = u < 0 ? 0 : Math.max(0, 1 - u / 2.2); el.style.left = (x + Math.sin(u * 3) * 25) + 'px'; el.style.top = (y - u * 160) + 'px'; }
     if (k === 'drip') { el.style.left = x + 'px'; el.style.top = (y + (lt % 1) * 60) + 'px'; el.style.opacity = 1 - (lt % 1); }
     if (k === 'twinkle') { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = Math.abs(Math.sin((lt + d) * 4)); el.style.transform = `scale(${0.6 + Math.abs(Math.sin((lt + d) * 4)) * 0.6})`; }

@@ -115,6 +115,22 @@ const SETS = {
     P(g, 'rack', -3.6, 0, -2.6); P(g, 'shelf', 3.8, 0, -3.1); P(g, 'sign', -1.6, 2.0, -3.35, { text: 'おでん', post: false, w: 1.2, h: 0.5, ph: 0, bg: '#ff8a2d', fg: '#fff' });
   } },
   konbini_night: { sky: '#0f1730', tone: 'night', build(g) { SETS.konbini.build(g); } },
+  // ---- クリスマス ----
+  cakeshop_xmas: { sky: '#fdf1ea', tone: 'indoor', build(g) {
+    ground(g, '#e7dccb'); P(g, 'wall', 0, 0, -3.5, { color: '#fbe3df', w: 30, h: 8 }); box(30, 0.5, 0.06, basic('#c62f35'), 0, 3.5, -3.35, g);
+    P(g, 'lights', 0, 3.1, -3.2, {}); P(g, 'sign', 0, 2.1, -3.35, { text: 'クリスマスケーキ', post: false, w: 3, h: 0.7, ph: 0, bg: '#2f8f4f', fg: '#fff' });
+    P(g, 'counter', 0, 0, -0.9, { w: 5 }); P(g, 'xmastree', -2.7, 0, -2.4); P(g, 'xmastree', 3.0, 0, -2.5);
+  } },
+  street_xmas: { sky: '#141c3c', tone: 'indoor', build(g) {
+    ground(g, '#dfe6f2'); [['#7a86a8', 7], ['#8a7898', 9], ['#6f8a9a', 8], ['#8a8078', 10], ['#76809e', 7]].forEach(([c, h], i) => { P(g, 'building', -8 + i * 4, 0, -9, { color: c, h, w: 3.5, win: '#ffe9a6' }); P(g, 'snowcap', -8 + i * 4, h + 0.05, -9, { w: 3.6, d: 3.1 }); });
+    P(g, 'xmastree', 0, 0, -2.8, {}).scale.setScalar(1.7); P(g, 'lights', 0, 5.2, -5, { w: 18, n: 32 }); P(g, 'lamp', -3.2, 0, -1.5); P(g, 'lamp', 3.4, 0, -1.5);
+  } },
+  room_xmas: { sky: '#1c2340', tone: 'indoor', build(g) {
+    SETS.room_night.build(g); P(g, 'lights', 0, 3.9, -2.8, {}); P(g, 'xmastree', 1.1, 0, -2.1, {});
+  } },
+  classroom_xmas: { sky: '#f2eee6', tone: 'indoor', build(g) {
+    SETS.classroom.build(g); P(g, 'lights', 0, 3.7, -3.5, { w: 16, n: 30 }); P(g, 'xmastree', 1.2, 0, -3.0, {});
+  } },
   gym: { sky: '#3a2a20', tone: 'indoor', build(g) { gymBuild(g, '生徒会'); } },
   gym_grad: { sky: '#3a2a20', tone: 'indoor', build(g) { gymBuild(g, '卒業式'); P(g, 'flags', 0, 4.0, -3.9, { w: 10 }); P(g, 'plant', -3.2, 1.0, -2.0); P(g, 'plant', 3.2, 1.0, -2.0); } },
   festival: { sky: '#f2eee6', tone: 'indoor', build(g) {
