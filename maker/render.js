@@ -31,7 +31,7 @@ function buildTimeline(ep, part) {
     if (s.say && !s.say.silent) {
       const c = cast[s.say.who] || cast.narr;
       const v = Object.assign({ voice: 'normal', ht: 0, speed: 1.12 }, c.voice || {}, s.say.voice || {});
-      v.speed = +(v.speed * SPEED_K).toFixed(3);
+      v.speed = +(v.speed * (ep.speedK || SPEED_K)).toFixed(3);
       lines.push({ id: String(i), text: s.say.text, read: s.say.read, voice: v.voice, ht: v.ht, speed: v.speed });
     }
   });
