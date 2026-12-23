@@ -125,11 +125,57 @@ const SETS = {
     ground(g, '#dfe6f2'); [['#7a86a8', 7], ['#8a7898', 9], ['#6f8a9a', 8], ['#8a8078', 10], ['#76809e', 7]].forEach(([c, h], i) => { P(g, 'building', -8 + i * 4, 0, -9, { color: c, h, w: 3.5, win: '#ffe9a6' }); P(g, 'snowcap', -8 + i * 4, h + 0.05, -9, { w: 3.6, d: 3.1 }); });
     P(g, 'xmastree', 0, 0, -2.8, {}).scale.setScalar(1.7); P(g, 'lights', 0, 5.2, -5, { w: 18, n: 32 }); P(g, 'lamp', -3.2, 0, -1.5); P(g, 'lamp', 3.4, 0, -1.5);
   } },
+  // ---- nye2（年末スペシャル：年越し）----
+  nye2_living: { sky: '#1c2340', tone: 'indoor', build(g, tv) {
+    ground(g, '#b08a5a'); P(g, 'wall', 0, 0, -3, { color: '#efe2cc', w: 30, h: 8 }); P(g, 'window', -0.6, 2.4, -2.9, { w: 1.8, h: 1.3, glass: '#1a2a55' });
+    P(g, 'clock', -2.7, 3.3, -2.88, {}).scale.setScalar(1.4); P(g, 'tv', 2.6, 0, -2.5, { screen: '#1d2a6a' }); P(g, 'nye2_tvtext', 2.6, 1.3, -2.43, { text: tv || 'ゆく年\nくる年' });
+    P(g, 'kotatsu', -0.2, 0, -1.4, {}); P(g, 'plant', -3.8, 0, -2.4, {}); P(g, 'shelf', 4.4, 0, -2.7, {});
+  } },
+  nye2_living_ny: { sky: '#1c2340', tone: 'indoor', build(g) {
+    SETS.nye2_living.build(g, 'HAPPY\nNEW YEAR'); P(g, 'sign', 1.35, 2.7, -2.85, { text: '謹賀新年', post: false, ph: 0, w: 1.8, h: 0.5, bg: '#c62f35', fg: '#fff' });
+    P(g, 'flags', 0, 3.5, -2.8, { w: 12 });
+  } },
+  nye2_dining: { sky: '#1c2340', tone: 'indoor', build(g) {
+    ground(g, '#c9a77a'); P(g, 'wall', 0, 0, -3.2, { color: '#f4ead6', w: 30, h: 8 }); P(g, 'window', 0.4, 2.4, -3.1, { w: 1.6, h: 1.2, glass: '#1a2a55' });
+    P(g, 'counter', 3.4, 0, -2.6, { w: 3 }); P(g, 'clock', -1.6, 3.4, -3.08, {}); P(g, 'label', -3.0, 2.3, -3.08, { text: '12\n31', w: 0.6, h: 0.8, bg: '#ffffff', fg: '#d33' });
+    P(g, 'plant', -4.2, 0, -2.6, {}); P(g, 'shelf', -5.6, 0, -2.9, {});
+  } },
   room_xmas: { sky: '#1c2340', tone: 'indoor', build(g) {
     SETS.room_night.build(g); P(g, 'lights', 0, 3.9, -2.8, {}); P(g, 'xmastree', 1.1, 0, -2.1, {});
   } },
   classroom_xmas: { sky: '#f2eee6', tone: 'indoor', build(g) {
     SETS.classroom.build(g); P(g, 'lights', 0, 3.7, -3.5, { w: 16, n: 30 }); P(g, 'xmastree', 1.2, 0, -3.0, {});
+  } },
+  // ---- お正月（ny1_）----
+  ny1_shrine: { sky: '#bfe2ff', tone: 'day', build(g) {
+    ground(g, '#d9d2c3'); box(2.6, 0.02, 30, '#bdb6a8', 0, 0.01, -6, g).castShadow = false;
+    P(g, 'ny1_haiden', 0, 0, -11); P(g, 'ny1_saisen', 0, 0, -7.6); P(g, 'ny1_torii', 0, 0, -3.6);
+    P(g, 'ny1_toro', -2.3, 0, -2.6); P(g, 'ny1_toro', 2.3, 0, -2.6);
+    [[-5, -4], [5.2, -4.5], [-6.5, -8], [6.8, -8.5], [-4.2, -11], [4.6, -12]].forEach(([x, z]) => P(g, 'roundtree', x, 0, z, { color: '#3f7f4f' }).scale.setScalar(1.6));
+    P(g, 'ny1_juyo', -3.9, 0, -1.4, {}, 0.35); P(g, 'ny1_musubi', 4.0, 0, -1.5, {}, -0.35);
+  } },
+  ny1_shrine_jin: { sky: '#bfe2ff', tone: 'day', build(g) {
+    SETS.ny1_shrine.build(g); P(g, 'ny1_jinmaku', 0, 0, -1.7, { w: 6 }); P(g, 'ny1_shogi', 0, 0, 0.6);
+  } },
+  ny1_shrine_musubi: { sky: '#bfe2ff', tone: 'day', build(g) {
+    SETS.ny1_shrine.build(g); P(g, 'ny1_musubi', 0, 0, -0.5, { w: 3.4, n: 14, seed: 9 });
+  } },
+  ny1_dream: { sky: '#ffd6ec', tone: 'day', build(g) {
+    ground(g, '#fff4fa'); P(g, 'ny1_fuji', 0, 0, -26, { r: 13, h: 11 }); P(g, 'ny1_sun', 6, 9, -30, { r: 1.8, color: '#ff5a4a' });
+    [[-6, 4, -14, 2], [5, 6, -16, 2.4], [-3, 7, -20, 1.6], [7.5, 2.5, -10, 1.6], [-7, 1.6, -8, 1.4]].forEach(([x, y, z, s]) => P(g, 'ny1_cloud', x, y, z).scale.setScalar(s));
+    [[-4, 0.2, -4, 1.4], [4, 0.2, -5, 1.6], [0, 0.1, -9, 2]].forEach(([x, y, z, s]) => P(g, 'ny1_cloud', x, y, z).scale.setScalar(s));
+  } },
+  ny1_hinode: { sky: '#ffb08a', tone: 'sunset', build(g) {
+    ground(g, '#c99a7a'); box(80, 0.06, 40, basic('#e98a6a'), 0, 0.02, -30, g).castShadow = false;
+    P(g, 'ny1_sun', 0, 1.4, -28, { r: 3.2, color: '#ffd25a' }); P(g, 'ny1_cloud', -6, 5, -22, { color: '#ffe0c8' }).scale.setScalar(1.8); P(g, 'ny1_cloud', 6, 6.5, -24, { color: '#ffe0c8' }).scale.setScalar(2.2);
+  } },
+  ny1_room: { sky: '#f6efe3', tone: 'indoor', build(g) {
+    SETS.room.build(g); P(g, 'ny1_kagami', 2.3, 0.82, -2.35); P(g, 'poster', -1.6, 2.6, -2.88, { text: '賀正', bg: '#d8432f', fg: '#fff', w: 0.8, h: 1.0 });
+  } },
+  ny1_room2: { sky: '#f6efe3', tone: 'indoor', build(g) {
+    ground(g, '#c9a77a'); P(g, 'wall', 0, 0, -3, { color: '#f7e2e8', w: 30, h: 8 });
+    P(g, 'bed', -2.8, 0, -1.6, { color: '#ffb3c7' }); P(g, 'desk', 2.3, 0, -2.3); P(g, 'window', 0, 2.3, -2.9, { w: 1.8, h: 1.3 });
+    P(g, 'ny1_kagami', 2.3, 0.82, -2.35); P(g, 'poster', -1.15, 2.6, -2.88, { text: '謹賀\n新年', bg: '#d8432f', fg: '#fff', w: 0.8, h: 1.0 }); P(g, 'plant', 3.8, 0, -2.5);
   } },
   gym: { sky: '#3a2a20', tone: 'indoor', build(g) { gymBuild(g, '生徒会'); } },
   gym_grad: { sky: '#3a2a20', tone: 'indoor', build(g) { gymBuild(g, '卒業式'); P(g, 'flags', 0, 4.0, -3.9, { w: 10 }); P(g, 'plant', -3.2, 1.0, -2.0); P(g, 'plant', 3.2, 1.0, -2.0); } },
@@ -140,4 +186,32 @@ const SETS = {
   stage: { sky: '#3a1020', tone: 'studio', build(g) { ground(g, '#a0703a'); P(g, 'curtain', 0, 0, -3.5, {}); } },
   sky: { sky: '#9fd6ff', tone: 'day', build(g) { ground(g, '#a6dd7a'); P(g, 'roundtree', -3, 0, -8); } },
   plain: { sky: '#ffe9a6', tone: 'day', build(g) { ground(g, '#ffe9a6'); } },
+  // ---- ny2（正月スペシャル：お年玉）----
+  ny2_living: { sky: '#f6efe3', tone: 'indoor', build(g) { // お正月の居間（こたつ・鏡もち・かけじく）
+    ground(g, '#b3c283'); P(g, 'tatami', 0, 0, 0); P(g, 'wall', 0, 0, -3.2, { color: '#efe4cc', w: 30, h: 8 }); box(30, 0.14, 0.12, '#8a5a35', 0, 3.3, -3.08, g);
+    P(g, 'shoji', -4.6, 0, -3.05, { w: 3.6 }); box(2.2, 0.35, 1.0, '#8a5a35', 3.0, 0.17, -2.6, g); box(2.4, 3.3, 0.06, '#e6d6b4', 3.0, 1.65, -3.08, g);
+    P(g, 'ny2_kakejiku', 3.4, 2.0, -3.02, { text: '謹賀新年' }); P(g, 'ny2_kagami', 2.5, 0.35, -2.6, {});
+    P(g, 'tv', -1.9, 0, -2.6, { screen: '#e8d0a0' }); P(g, 'ny2_kotatsu', 0.2, 0, -1.2, {}); P(g, 'plant', -3.4, 0, -2.6);
+  } },
+  ny2_living_eve: { sky: '#2a2848', tone: 'indoor', build(g) { SETS.ny2_living.build(g); P(g, 'window', -1.6, 2.6, -3.05, { w: 1.4, h: 0.9, glass: '#3a3a6a' }); P(g, 'moon', -1.3, 2.75, -3.0, { r: 0.12 }); } },
+  ny2_park: { sky: '#bfe0f5', tone: 'day', build(g) { // 冬の公園（どんぐりが落ちている）
+    ground(g, '#c9b98a'); P(g, 'roundtree', -3.0, 0, -3.2, { color: '#8a9a4a' }).scale.setScalar(1.6); P(g, 'roundtree', 3.2, 0, -4.2, { color: '#9a8a4a' }).scale.setScalar(1.8); P(g, 'roundtree', 0.4, 0, -7, { color: '#7a9a5a' }).scale.setScalar(1.5);
+    P(g, 'fence', 0, 0, -9, { w: 30 }); P(g, 'ny2_donguri', -1.8, 0, 0.2, { n: 10, r: 0.9, flat: true, seed: 5 }); P(g, 'ny2_donguri', 1.7, 0, -0.6, { n: 10, r: 0.9, flat: true, seed: 9 });
+  } },
+  // ---- nye1（年末スペシャル：大掃除）----
+  nye1_room_messy: { sky: '#f6efe3', tone: 'indoor', build(g) {
+    SETS.room.build(g); P(g, 'nye1_clutter', 0, 0, -1.2, { w: 7.5, d: 1.6, n: 34, seed: 11 }); P(g, 'nye1_clutter', -2.9, 0.85, -1.6, { w: 1.1, d: 2, n: 7, seed: 3 });
+    P(g, 'nye1_clutter', 2.3, 0.82, -2.3, { w: 1.0, d: 0.5, n: 6, seed: 5 }); P(g, 'nye1_clutter', -3.2, 0, 1.2, { w: 1.6, d: 1.6, n: 9, seed: 21 }); P(g, 'nye1_clutter', 3.2, 0, 1.0, { w: 1.6, d: 1.6, n: 9, seed: 29 });
+  } },
+  nye1_room_trash: { sky: '#f6efe3', tone: 'indoor', build(g) {
+    SETS.room.build(g); P(g, 'nye1_clutter', 0, 0, -1.4, { w: 6, d: 1.0, n: 14, seed: 11 }); P(g, 'nye1_trashbag', -2.9, 0, 0.6, { n: 4 }); P(g, 'nye1_trashbag', 3.0, 0, 0.4, { n: 4 }); P(g, 'nye1_trashbag', 3.1, 0, -0.6, { n: 2 });
+  } },
+  nye1_room_clean: { sky: '#f6efe3', tone: 'indoor', build(g) {
+    SETS.room.build(g); P(g, 'plant', -1.6, 0, -2.5); P(g, 'nye1_photo', 2.0, 0.82, -2.3, {}); P(g, 'shelf', 3.9, 0, -2.6);
+  } },
+  nye1_room_souta: { sky: '#eef3f6', tone: 'indoor', build(g) {
+    ground(g, '#d2b48a'); P(g, 'wall', 0, 0, -3, { color: '#e8f0ea', w: 30, h: 8 });
+    P(g, 'bed', -2.8, 0, -1.6, { color: '#a8d8b0' }); P(g, 'desk', 2.3, 0, -2.3); P(g, 'chair', 2.3, 0, -1.6, {}, Math.PI); P(g, 'window', 0, 2.3, -2.9, { w: 1.8, h: 1.3 });
+    P(g, 'shelf', -0.6, 0, -2.6); P(g, 'plant', 0.9, 0, -2.5); P(g, 'clock', 3.4, 3.6, -2.88);
+  } },
 };

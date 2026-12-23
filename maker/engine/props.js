@@ -10,6 +10,82 @@ const PROPS = {
   lights(p, o) { const g = group(p); const n = o.n || 26, w = o.w || 14; for (let i = 0; i < n; i++) sph(0.08, 6, 5, basic(['#ffd43b', '#ff5a5a', '#6fe08a', '#6fd0ff'][i % 4]), -w / 2 + i * w / (n - 1), -Math.abs(Math.sin(i * 0.55)) * 0.35, 0, g); box(w, 0.02, 0.02, '#355', 0, 0.02, 0, g); return g; },
   snowcap(p, o) { return box(o.w || 3, 0.15, o.d || 3, '#ffffff', 0, 0, 0, p); },
   roundtree(p, o) { const g = group(p); box(0.22, 1.0, 0.22, '#8a5a35', 0, 0.5, 0, g); ico(0.8, 0, o.color || '#6cc46c', 0, 1.6, 0, g); return g; },
+  // ---- お正月（ny1_）----
+  ny1_torii(p, o) {
+    const g = group(p); const R = o.color || '#d8432f', w = o.w || 4.4;
+    [-1, 1].forEach(s => { cyl(0.17, 0.19, 3.3, 10, R, s * (w / 2 - 0.6), 1.65, 0, g); cyl(0.24, 0.24, 0.3, 10, '#2a2a2a', s * (w / 2 - 0.6), 0.15, 0, g); });
+    box(w, 0.24, 0.34, '#2a2a2a', 0, 3.42, 0, g); box(w - 0.3, 0.22, 0.3, R, 0, 3.2, 0, g); box(w - 0.8, 0.17, 0.2, R, 0, 2.62, 0, g); box(0.14, 0.5, 0.14, R, 0, 2.9, 0, g);
+    return g;
+  },
+  ny1_haiden(p, o) {
+    const g = group(p);
+    box(6.4, 0.5, 4, '#b9b0a0', 0, 0.25, 0, g); box(5.2, 2.3, 3, '#f3ead6', 0, 1.65, -0.2, g);
+    [-2.5, -0.9, 0.9, 2.5].forEach(x => box(0.22, 2.3, 0.22, '#a4462c', x, 1.65, 1.35, g)); box(5.4, 0.22, 0.24, '#a4462c', 0, 2.75, 1.35, g);
+    [-1, 1].forEach(s => { const r = box(6.8, 0.2, 2.7, '#3d4c45', 0, 3.55, s * 1.05 - 0.2, g); r.rotation.x = s * 0.55; });
+    box(6.9, 0.25, 0.3, '#2f3a35', 0, 4.25, -0.2, g);
+    const rope = cyl(0.13, 0.13, 3.6, 8, '#dcc27a', 0, 2.45, 1.5, g); rope.rotation.z = Math.PI / 2;
+    [-1.3, -0.45, 0.45, 1.3].forEach(x => { box(0.12, 0.2, 0.02, '#fff', x, 2.2, 1.6, g); box(0.12, 0.2, 0.02, '#fff', x + 0.06, 2.0, 1.6, g); });
+    sph(0.2, 10, 8, '#e6b422', 0, 2.25, 1.62, g); box(0.07, 1.2, 0.07, '#d33', 0, 1.5, 1.62, g); box(0.06, 1.2, 0.06, '#fff', 0.07, 1.5, 1.62, g);
+    box(2.4, 0.18, 0.6, '#9a9286', 0, 0.09, 2.2, g);
+    return g;
+  },
+  ny1_saisen(p, o) {
+    const g = group(p); box(1.7, 0.75, 0.8, '#7a4a2a', 0, 0.38, 0, g);
+    for (let x = -0.7; x <= 0.71; x += 0.2) box(0.08, 0.04, 0.78, '#5a3420', x, 0.78, 0, g);
+    textPlane('賽銭', 0.9, 0.35, { bg: '#7a4a2a', fg: '#fff' }, g, 0, 0.42, 0.41); return g;
+  },
+  ny1_musubi(p, o) {
+    const g = group(p); const w = o.w || 2.4, r = rng(o.seed || 5);
+    [-1, 1].forEach(s => box(0.1, 1.9, 0.1, '#7a5230', s * w / 2, 0.95, 0, g)); box(w + 0.3, 0.1, 0.14, '#5a3c22', 0, 1.92, 0, g);
+    [1.0, 1.3, 1.6].forEach((y, k) => { box(w, 0.025, 0.025, '#555', 0, y, 0, g); const n = o.n || 11; for (let i = 0; i < n; i++) { const x = -w / 2 + 0.15 + (i + r() * 0.5) * (w - 0.3) / n; const m = box(0.07, 0.16, 0.03, '#fdfdf5', x, y - 0.05, 0.02, g); m.rotation.z = (r() - 0.5) * 0.6; } });
+    return g;
+  },
+  ny1_juyo(p, o) {
+    const g = group(p); box(2.6, 1.0, 0.8, '#9a5a32', 0, 0.5, 0, g); box(2.7, 0.08, 0.9, '#5a3420', 0, 1.02, 0, g);
+    [-1.25, 1.25].forEach(x => box(0.1, 2.4, 0.1, '#5a3420', x, 1.2, -0.3, g)); const rf = box(3.0, 0.12, 1.3, '#3d4c45', 0, 2.45, -0.1, g); rf.rotation.x = 0.2;
+    textPlane('おみくじ', 1.3, 0.3, { bg: '#fff', fg: '#c0392b' }, g, 0, 2.3, -0.24);
+    const kb = cyl(0.17, 0.17, 0.55, 6, '#c0392b', -0.6, 1.33, 0, g); cyl(0.05, 0.05, 0.12, 6, '#e6c34a', -0.6, 1.66, 0, g);
+    box(0.5, 0.2, 0.3, '#fdfdf5', 0.6, 1.15, 0, g); return g;
+  },
+  ny1_toro(p, o) {
+    const g = group(p); const c = '#a9a59c'; box(0.6, 0.2, 0.6, c, 0, 0.1, 0, g); cyl(0.13, 0.16, 1.0, 6, c, 0, 0.7, 0, g); box(0.55, 0.15, 0.55, c, 0, 1.25, 0, g);
+    box(0.42, 0.4, 0.42, c, 0, 1.52, 0, g); box(0.26, 0.22, 0.44, basic('#fff1c9'), 0, 1.52, 0, g); cone(0.5, 0.35, 4, c, 0, 1.9, 0, g).rotation.y = Math.PI / 4; ico(0.08, 0, c, 0, 2.12, 0, g); return g;
+  },
+  ny1_jinmaku(p, o) {
+    const g = group(p); const w = o.w || 6;
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 4) box(0.08, 2.1, 0.08, '#5a3420', x, 1.05, 0, g);
+    box(w, 1.5, 0.04, '#f4f1ea', 0, 1.2, 0, g); [1.72, 0.68].forEach(y => box(w, 0.18, 0.05, '#2a2a2a', 0, y, 0, g));
+    [-w / 4, w / 4].forEach(x => { const a = cyl(0.36, 0.36, 0.02, 16, '#2a2a2a', x, 1.2, 0.04, g); a.rotation.x = Math.PI / 2; const b = cyl(0.24, 0.24, 0.02, 16, '#f4f1ea', x, 1.2, 0.05, g); b.rotation.x = Math.PI / 2; const c = cyl(0.1, 0.1, 0.02, 12, '#c0392b', x, 1.2, 0.06, g); c.rotation.x = Math.PI / 2; });
+    return g;
+  },
+  ny1_shogi(p, o) {
+    const g = group(p); box(0.6, 0.05, 0.42, '#3a2a20', 0, 0.5, 0, g);
+    [-1, 1].forEach(s => { const l = box(0.05, 0.62, 0.05, '#5a3420', s * 0.22, 0.25, 0, g); l.rotation.x = 0.6; const m = box(0.05, 0.62, 0.05, '#5a3420', s * 0.22, 0.25, 0, g); m.rotation.x = -0.6; });
+    return g;
+  },
+  ny1_fuji(p, o) {
+    const g = group(p); const r = o.r || 9, h = o.h || 8;
+    cone(r, h, 9, o.color || '#5f86c8', 0, h / 2, 0, g); cone(r * 0.37, h * 0.37, 9, '#ffffff', 0, h - h * 0.37 / 2 + 0.02, 0, g); return g;
+  },
+  ny1_sun(p, o) { const s = cyl(o.r || 1.6, o.r || 1.6, 0.05, 24, basic(o.color || '#ff7a3a'), 0, 0, 0, p); s.rotation.x = Math.PI / 2; return s; },
+  ny1_cloud(p, o) { const g = group(p); [[0, 0, 0.7], [0.7, -0.1, 0.55], [-0.7, -0.1, 0.55], [0.3, 0.35, 0.5]].forEach(([x, y, r]) => sph(r, 8, 6, o.color || '#ffffff', x, y, 0, g)); return g; },
+  ny1_taka(p, o) {
+    const g = group(p); const b = sph(0.38, 10, 8, '#7a5232', 0, 0, 0, g); b.scale.set(0.8, 0.8, 1.3);
+    sph(0.22, 10, 8, '#efe6d6', 0, 0.22, 0.42, g); const k = cone(0.07, 0.2, 5, '#f2c12e', 0, 0.18, 0.7, g); k.rotation.x = Math.PI / 2;
+    [-1, 1].forEach(s => { const w = box(1.3, 0.05, 0.5, '#5e3e24', s * 0.75, 0.08, 0, g); w.rotation.z = s * 0.25; });
+    box(0.35, 0.05, 0.4, '#5e3e24', 0, 0, -0.6, g); [-0.08, 0.08].forEach(x => box(0.07, 0.07, 0.03, basic('#111'), x, 0.28, 0.62, g)); return g;
+  },
+  ny1_nasu(p, o) {
+    const g = group(p); const pu = o.color || '#5b2a82', gr = '#3e8a3a';
+    const b = sph(0.62, 14, 10, pu, 0, 0.68, 0, g); b.scale.set(1, 1.15, 0.95);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const l = cone(0.16, 0.45, 4, gr, Math.sin(a) * 0.45, 1.25, Math.cos(a) * 0.42, g); l.rotation.set(Math.cos(a) * 2.4, 0, -Math.sin(a) * 2.4); }
+    const cap = cone(0.6, 0.22, 10, gr, 0, 2.26, -0.02, g); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.3; const l = cone(0.12, 0.38, 4, gr, Math.sin(a) * 0.5, 2.1, Math.cos(a) * 0.48, g); l.rotation.set(Math.cos(a) * 2.5, 0, -Math.sin(a) * 2.5); }
+    cyl(0.07, 0.1, 0.35, 6, '#4f7a2a', 0, 2.5, -0.02, g); return g;
+  },
+  ny1_kagami(p, o) {
+    const g = group(p); box(0.5, 0.12, 0.5, '#e8d6a0', 0, 0.06, 0, g); const a = sph(0.24, 12, 8, '#fbf8ef', 0, 0.2, 0, g); a.scale.set(1, 0.5, 1);
+    const b = sph(0.18, 12, 8, '#fbf8ef', 0, 0.34, 0, g); b.scale.set(1, 0.55, 1); sph(0.09, 8, 6, '#ff9a1f', 0, 0.47, 0, g); return g;
+  },
   tent(p, o) { const g = group(p); cone(1.3, 2.0, 7, o.color || '#d9b26a', 0, 1.0, 0, g); box(0.5, 0.8, 0.1, '#5a3a20', 0, 0.4, 1.0, g).rotation.x = -0.5; return g; },
   mountain(p, o) { const g = group(p); cone(o.r || 6, o.h || 5, 5, o.color || '#9fc9a8', 0, (o.h || 5) / 2, 0, g); return g; },
   rock(p, o) { return ico(o.r || 0.5, 0, o.color || '#9a9a9a', 0, (o.r || 0.5) * 0.6, 0, p); },
@@ -87,6 +163,92 @@ const PROPS = {
   bigbox(p, o) { const g = group(p); box(1.0, 0.8, 0.8, '#c99a5b', 0, 0.4, 0, g); box(1.02, 0.08, 0.82, '#e0c08a', 0, 0.8, 0, g); if (o.open) { const f = box(1.0, 0.05, 0.4, '#c99a5b', 0, 0.85, -0.55, g); f.rotation.x = -0.8; } return g; },
   label(p, o) { return textPlane(o.text || '', o.w || 1.5, o.h || 0.5, { bg: o.bg || '#fff', fg: o.fg || '#222' }, p, 0, 0, 0); },
   stairs(p, o) { const g = group(p); for (let i = 0; i < 8; i++) box(1.6, 0.25, 0.4, '#bbb', 0, 0.125 + i * 0.25, -i * 0.4, g); return g; },
+  // ---- nye2（年末スペシャル：年越し）----
+  nye2_soba(p, o) { // 年越しそば（どんぶり・麺・えび天・ねぎ）
+    const g = group(p); cyl(0.3, 0.2, 0.22, 12, o.color || '#2a1d1a', 0, 0.11, 0, g); cyl(0.31, 0.31, 0.03, 12, '#b5333a', 0, 0.215, 0, g);
+    cyl(0.27, 0.27, 0.02, 12, basic('#8a5a2a'), 0, 0.2, 0, g); for (let i = 0; i < 7; i++) box(0.42, 0.018, 0.03, '#a89070', 0, 0.215, -0.15 + i * 0.05, g).rotation.y = (i % 2 ? 0.25 : -0.2);
+    if (o.ebi !== false) { const e = box(0.32, 0.08, 0.09, '#e0a040', 0.02, 0.25, 0.04, g); e.rotation.y = 0.5; box(0.05, 0.06, 0.07, '#e0402a', 0.17, 0.25, -0.05, g); }
+    [[-0.12, -0.08], [-0.08, 0.1], [0.1, 0.12]].forEach(([x, z]) => box(0.05, 0.02, 0.05, '#6fc04a', x, 0.23, z, g)); return g;
+  },
+  nye2_tvtext(p, o) { return textPlane(o.text || '', o.w || 1.4, o.h || 0.76, { bg: o.bg || '#1d2a6a', fg: o.fg || '#ffffff' }, p, 0, 0, 0); },
   boneplate(p, o) { const g = group(p); for (let i = 0; i < 4; i++) { const b = makeItem('bone'); b.position.set(-0.45 + i * 0.3, 0.86, (i % 2) * 0.1); g.add(b); } return g; },
   curtain(p, o) { const g = group(p); for (let x = -8; x < 8; x += 0.5) box(0.5, 7, 0.2 + (Math.abs(x * 2) % 2) * 0.1, '#b3263a', x, 3.5, 0, g); return g; },
+  // ---- ny2（正月スペシャル：お年玉）----
+  ny2_mikan(p, o) { // みかんのかご
+    const g = group(p); cyl(0.26, 0.2, 0.1, 10, '#b5834a', 0, 0.05, 0, g);
+    [[0, 0.15, 0], [0.13, 0.14, 0.06], [-0.12, 0.14, 0.07], [0.03, 0.14, -0.13], [0.02, 0.27, 0.02]].forEach(([x, y, z]) => { const m = sph(0.1, 10, 8, '#ff9a1f', x, y, z, g); m.scale.y = 0.85; box(0.03, 0.02, 0.03, '#3c8a3c', x, y + 0.09, z, g); });
+    return g;
+  },
+  ny2_kotatsu(p, o) { // こたつ（ふとん＋天板＋みかん）
+    const g = group(p); const w = o.w || 1.9, d = o.d || 1.3;
+    box(w + 0.35, 0.42, d + 0.35, o.color || '#c8453a', 0, 0.21, 0, g); box(w + 0.37, 0.06, d + 0.37, o.color2 || '#e8b04a', 0, 0.1, 0, g);
+    box(w, 0.07, d, '#8a5a35', 0, 0.46, 0, g);
+    if (o.mikan !== false) { const m = PROPS.ny2_mikan(g, {}); m.position.set(o.mx || 0.45, 0.5, -0.15); }
+    return g;
+  },
+  ny2_kagami(p, o) { // 鏡もち（三方の上）
+    const g = group(p); box(0.62, 0.32, 0.62, '#e0c48a', 0, 0.16, 0, g); box(0.66, 0.05, 0.66, '#d4b070', 0, 0.34, 0, g); box(0.5, 0.02, 0.5, '#ffffff', 0, 0.375, 0, g).rotation.y = Math.PI / 4;
+    const m1 = sph(0.27, 14, 10, '#fbf8ee', 0, 0.48, 0, g); m1.scale.y = 0.5; const m2 = sph(0.2, 14, 10, '#fbf8ee', 0, 0.63, 0, g); m2.scale.y = 0.55;
+    sph(0.09, 10, 8, '#ff8a1a', 0, 0.75, 0, g); box(0.1, 0.02, 0.05, '#3c8a3c', 0.04, 0.83, 0, g).rotation.z = 0.4;
+    return g;
+  },
+  ny2_kakejiku(p, o) { // かけじく（o.text を縦書き）
+    const g = group(p); const h = o.h || 2.0, w = o.w || 0.7; cyl(0.03, 0.03, w + 0.15, 6, '#5a3420', 0, h / 2, 0.03, g).rotation.z = Math.PI / 2; cyl(0.03, 0.03, w + 0.15, 6, '#5a3420', 0, -h / 2, 0.03, g).rotation.z = Math.PI / 2;
+    box(w + 0.08, h, 0.02, '#a8b89a', 0, 0, 0, g); textPlane(String(o.text || '謹賀新年').split('').join('\n'), w, h - 0.2, { bg: '#fbf6e9', fg: '#222', weight: 700 }, g, 0, 0, 0.015);
+    return g;
+  },
+  ny2_pochi(p, o) { // お年玉袋（ぽち袋）
+    const g = group(p); const c = o.color || '#e8455a'; box(0.26, 0.4, 0.02, c, 0, 0, 0, g); box(0.26, 0.04, 0.025, '#f2d24c', 0, -0.06, 0, g);
+    textPlane(o.text || 'お年玉', 0.1, 0.24, { bg: '#ffffff', fg: '#c0392b', weight: 900 }, g, 0, 0.06, 0.013).geometry.rotateZ(0);
+    return g;
+  },
+  ny2_bill(p, o) { // 1万円札
+    const g = group(p); box(0.5, 0.26, 0.005, '#e9e2c8', 0, 0, 0, g); textPlane('10000', 0.22, 0.08, { bg: '#e9e2c8', fg: '#6a5a3a' }, g, -0.1, 0.07, 0.004); cyl(0.06, 0.06, 0.004, 10, basic('#c9b98a'), 0.13, 0, 0.004, g).rotation.x = Math.PI / 2; return g;
+  },
+  ny2_donguri(p, o) { // どんぐりの山（o.n 個、o.r の広さ）
+    const g = group(p); const n = o.n || 14, r = o.r || 0.45; let s = o.seed || 3; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * r, x = Math.cos(a) * rr, z = Math.sin(a) * rr, y = o.flat ? 0 : Math.max(0, (r - rr) * 0.35);
+      const k = group(g, x, y, z); k.rotation.set(rnd() * 1.4, rnd() * 3, rnd() * 1.4); const b = sph(0.07, 8, 6, '#9a5a2a', 0, 0.07, 0, k); b.scale.set(0.85, 1.15, 0.85); const c = sph(0.062, 8, 4, '#6a4a2a', 0, 0.13, 0, k); c.scale.y = 0.6; box(0.015, 0.04, 0.015, '#4a3020', 0, 0.18, 0, k); }
+    return g;
+  },
+  ny2_kadomatsu(p, o) { // 門松
+    const g = group(p); cyl(0.36, 0.42, 0.55, 10, '#c9a86a', 0, 0.27, 0, g); [[0, 1.5], [-0.14, 1.15], [0.14, 1.25]].forEach(([x, h]) => { cyl(0.07, 0.07, h, 6, '#6fae4a', x, 0.3 + h / 2, 0, g); cyl(0.075, 0.075, 0.02, 6, '#e8f0c0', x, 0.3 + h, 0, g); });
+    [-0.3, 0.3].forEach(x => cone(0.25, 0.5, 6, '#2f7a3a', x, 0.7, 0.05, g)); return g;
+  },
+  // ---- nye1（年末スペシャル：大掃除）----
+  nye1_broom(p, o) { // すす払いの笹竹
+    const g = group(p); const L = o.len || 2.6; cyl(0.04, 0.05, L, 6, '#b9a24a', 0, L / 2, 0, g);
+    [0.55, 0.8, 1.05].forEach(y => cyl(0.055, 0.055, 0.04, 6, '#8a7a30', 0, L * y, 0, g));
+    for (let i = 0; i < 9; i++) { const a = i * 0.7, r = 0.12 + (i % 3) * 0.07; const l = cone(0.13, 0.55, 4, i % 2 ? '#5f9e4a' : '#4f8a3c', Math.cos(a) * r, L + 0.05 + (i % 3) * 0.15, Math.sin(a) * r, g); l.rotation.set(Math.sin(a) * 0.7, 0, -Math.cos(a) * 0.7); }
+    return g;
+  },
+  nye1_controller(p, o) { // ゲームのコントローラー（o.broken でボタンが1つ取れてヒビ）
+    const g = group(p); const c = o.color || '#3a3f4a';
+    box(0.5, 0.1, 0.24, c, 0, 0, 0, g); [-0.24, 0.24].forEach(x => { const h = cyl(0.09, 0.07, 0.24, 8, c, x, -0.02, 0.1, g); h.rotation.x = Math.PI / 2 - 0.5; });
+    box(0.05, 0.02, 0.15, '#222', -0.15, 0.06, 0, g); box(0.15, 0.02, 0.05, '#222', -0.15, 0.06, 0, g);
+    [['#e33', 0.2, 0], ['#3c6', 0.13, -0.06], ['#39f', 0.13, 0.06], ['#fc3', 0.06, 0]].forEach(([bc, x, z], i) => { if (o.broken && i === 0) return; cyl(0.025, 0.025, 0.03, 8, basic(bc), x, 0.06, z, g); });
+    if (o.broken) { cyl(0.028, 0.028, 0.012, 8, basic('#111'), 0.2, 0.052, 0, g); const k = box(0.16, 0.012, 0.012, basic('#ddd'), 0.12, 0.055, 0.07, g); k.rotation.y = 0.6; }
+    return g;
+  },
+  nye1_clutter(p, o) { // 散らかった物の山（服・プリント・箱・空きカン）
+    const g = group(p); const w = o.w || 6, d = o.d || 3, n = o.n || 26; let s = o.seed || 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const cols = ['#e57373', '#64b5f6', '#ffd54f', '#81c784', '#ba68c8', '#ff8a65', '#9e9e9e', '#4a5a7a'];
+    for (let i = 0; i < n; i++) {
+      const x = (rnd() - 0.5) * w, z = (rnd() - 0.5) * d, t = Math.floor(rnd() * 5), c = cols[Math.floor(rnd() * cols.length)];
+      let m;
+      if (t === 0) m = box(0.55, 0.12, 0.45, c, x, 0.06, z, g); // 服
+      else if (t === 1) m = box(0.3, 0.01, 0.42, '#fdfdf5', x, 0.01 + rnd() * 0.05, z, g); // プリント
+      else if (t === 2) { const h = 0.25 + rnd() * 0.3; m = box(0.45, h, 0.4, '#c99a5b', x, h / 2, z, g); } // 段ボール
+      else if (t === 3) m = cyl(0.06, 0.06, 0.18, 8, c, x, 0.09, z, g); // カン
+      else { m = box(0.5, 0.06, 0.5, '#f2e2b8', x, 0.03, z, g); } // ピザの箱
+      m.rotation.y = rnd() * 3;
+    }
+    return g;
+  },
+  nye1_trashbag(p, o) { const g = group(p); const n = o.n || 3; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 0.62, z = (i % 2) * 0.25; const b = ico(0.32, 1, o.color || '#dfe8ee', x, 0.3, z, g); b.scale.set(1, 1.15, 1); cone(0.09, 0.2, 6, o.color || '#dfe8ee', x, 0.72, z, g); } return g; },
+  nye1_photo(p, o) { // 写真立て（ふたりの写真）
+    const g = group(p); box(0.5, 0.4, 0.04, '#8a5a35', 0, 0.2, 0, g); box(0.42, 0.32, 0.045, basic('#bfe4ff'), 0, 0.2, 0.005, g);
+    [[-0.08, '#ffd54f'], [0.08, '#5b8bd8']].forEach(([x, c]) => { box(0.08, 0.1, 0.05, basic(c), x, 0.12, 0.01, g); sph(0.045, 8, 6, basic('#f2c9a0'), x, 0.23, 0.02, g); });
+    const b = box(0.04, 0.3, 0.04, '#8a5a35', 0, 0.12, -0.1, g); b.rotation.x = 0.4; return g;
+  },
 };
